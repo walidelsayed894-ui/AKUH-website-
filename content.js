@@ -1,14 +1,14 @@
 /* AKUHS website: loads Faculty, Faculty publications and Events & News from Supabase.
    If the database cannot be reached, the page keeps the content already written in it. */
 (function () {
-  var SUPABASE_URL = 'https://wpwgvafkfryvgjzkslwc.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_MZwacmdP8vsT9XEuS2dqYg_UCDtQlEY'; // public, read-only key (safe in a browser)
+  var SUPABASE_URL = 'https://arwvpmspseblaaecnwzg.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Xi-8nOBh7IlB2hjISGYusA_Qxy01PmJ'; // public, read-only key (safe in a browser)
   var COLLEGE = document.documentElement.getAttribute('data-college') || 'dentistry';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeUrl(u) { u = u || ''; return (/^(https?:\/\/|mailto:|\/)/i.test(u) || /^[\w\-.\/]+\.(jpe?g|png|webp|svg)$/i.test(u)) ? u : ''; }
   function get(table, query) {
-    return fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, { headers: { apikey: SUPABASE_KEY, Accept: 'application/json' } })
+    return fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, { headers: { apikey: SUPABASE_KEY, Accept: 'application/json', 'Accept-Profile': 'website' } })
       .then(function (r) { if (!r.ok) { throw new Error(table + ' ' + r.status); } return r.json(); });
   }
   var base = 'college=eq.' + encodeURIComponent(COLLEGE) + '&is_published=eq.true';
